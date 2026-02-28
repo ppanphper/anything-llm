@@ -143,6 +143,7 @@ model workspaces {
   pfpFilename                  String?
   agentProvider                String?
   agentModel                   String?
+  agentMaxToolCalls            Int?                           @default(10)
   queryRefusalResponse         String?
   vectorSearchMode             String?                        @default("default")
   workspace_users              workspace_users[]

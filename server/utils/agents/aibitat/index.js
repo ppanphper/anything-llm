@@ -658,7 +658,7 @@ ${this.getHistory({ to: route.to })
     );
 
     if (completionStream.functionCall) {
-      if (depth >= this.maxToolCalls) {
+      if (this.maxToolCalls > 0 && depth >= this.maxToolCalls) {
         this.handlerProps?.log?.(
           `[warning]: Maximum tool call limit (${this.maxToolCalls}) reached. Stopping tool execution.`
         );
@@ -782,7 +782,7 @@ ${this.getHistory({ to: route.to })
     const completion = await provider.complete(messages, functions);
 
     if (completion.functionCall) {
-      if (depth >= this.maxToolCalls) {
+      if (this.maxToolCalls > 0 && depth >= this.maxToolCalls) {
         this.handlerProps?.log?.(
           `[warning]: Maximum tool call limit (${this.maxToolCalls}) reached. Stopping tool execution.`
         );

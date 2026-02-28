@@ -593,6 +593,7 @@ class AgentHandler {
     this.aibitat = new AIbitat({
       provider: this.provider ?? "openai",
       model: this.model ?? "gpt-4o",
+      maxToolCalls: this.invocation.workspace.agentMaxToolCalls ?? 10,
       chats: await this.#chatHistory(20),
       handlerProps: {
         invocation: this.invocation,

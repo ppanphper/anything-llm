@@ -85,6 +85,27 @@ export default function WorkspaceAgentConfiguration({ workspace }) {
           workspace={workspace}
           setHasChanges={setHasChanges}
         />
+
+        <div>
+          <div className="flex flex-col">
+            <label htmlFor="agentMaxToolCalls" className="text-white text-sm font-semibold block mb-3">
+              Max Tool Calls
+            </label>
+            <input
+              type="number"
+              name="agentMaxToolCalls"
+              id="agentMaxToolCalls"
+              className="bg-zinc-900 border border-gray-500 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 max-w-[200px]"
+              placeholder="10"
+              defaultValue={workspace?.agentMaxToolCalls ?? 10}
+              min="0"
+              required={true}
+            />
+            <p className="text-white text-opacity-60 text-xs font-medium mt-2">
+              Set to 0 for unlimited tool calls. Overriding this can lead to infinite loops if the agent fails to complete the task.
+            </p>
+          </div>
+        </div>
         {(!user || user?.role === "admin") && (
           <>
             {!hasChanges && (
