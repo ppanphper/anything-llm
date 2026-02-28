@@ -53,6 +53,7 @@ const Workspace = {
     // "pfpFilename",
     "agentProvider",
     "agentModel",
+    "agentMaxToolCalls",
     "queryRefusalResponse",
     "vectorSearchMode",
   ],
@@ -111,6 +112,12 @@ const Workspace = {
     agentModel: (value) => {
       if (!value || typeof value !== "string") return null;
       return String(value);
+    },
+    agentMaxToolCalls: (value) => {
+      if (value === null || value === undefined) return 10;
+      const parsed = parseInt(value);
+      if (isNullOrNaN(parsed) || parsed < 0) return 10;
+      return parsed;
     },
     queryRefusalResponse: (value) => {
       if (!value || typeof value !== "string") return null;

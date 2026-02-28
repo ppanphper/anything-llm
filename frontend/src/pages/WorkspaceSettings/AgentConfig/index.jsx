@@ -85,24 +85,41 @@ export default function WorkspaceAgentConfiguration({ workspace }) {
           workspace={workspace}
           setHasChanges={setHasChanges}
         />
+
+        <div>
+          <div className="flex flex-col">
+            <label htmlFor="agentMaxToolCalls" className="text-white text-sm font-semibold block mb-3">
+              Max Tool Calls
+            </label>
+            <input
+              type="number"
+              name="agentMaxToolCalls"
+              id="agentMaxToolCalls"
+              className="bg-zinc-900 border border-gray-500 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 max-w-[200px]"
+              placeholder="10"
+              defaultValue={workspace?.agentMaxToolCalls ?? 10}
+              min="0"
+              required={true}
+            />
+            <p className="text-white text-opacity-60 text-xs font-medium mt-2">
+              Set to 0 for unlimited tool calls. Overriding this can lead to infinite loops if the agent fails to complete the task.
+            </p>
+          </div>
+        </div>
         {(!user || user?.role === "admin") && (
-          <>
-            {!hasChanges && (
-              <div className="flex flex-col gap-y-4">
-                <a
-                  className="w-fit transition-all duration-300 border border-slate-200 px-5 py-2.5 rounded-lg text-white text-sm items-center flex gap-x-2 hover:bg-slate-200 hover:text-slate-800 focus:ring-gray-800"
-                  href={paths.settings.agentSkills()}
-                >
-                  Configure Agent Skills
-                </a>
-                <p className="text-white text-opacity-60 text-xs font-medium">
-                  Customize and enhance the default agent's capabilities by
-                  enabling or disabling specific skills. These settings will be
-                  applied across all workspaces.
-                </p>
-              </div>
-            )}
-          </>
+          <div className="flex flex-col gap-y-4">
+            <a
+              className="w-fit transition-all duration-300 border border-slate-200 px-5 py-2.5 rounded-lg text-white text-sm items-center flex gap-x-2 hover:bg-slate-200 hover:text-slate-800 focus:ring-gray-800"
+              href={paths.settings.agentSkills()}
+            >
+              Configure Agent Skills
+            </a>
+            <p className="text-white text-opacity-60 text-xs font-medium">
+              Customize and enhance the default agent's capabilities by
+              enabling or disabling specific skills. These settings will be
+              applied across all workspaces.
+            </p>
+          </div>
         )}
 
         {hasChanges && (
